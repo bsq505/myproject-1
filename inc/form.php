@@ -1,0 +1,41 @@
+<?php
+include 'db.php';
+$firstName = $_POST['firstName'] ?? '';
+$lastName = $_POST['lastName'] ?? '';
+$email = $_POST['email'] ?? '';
+$errors = [
+    'firstNameError' => '',
+    'lastNameError' => '',
+    'emailError' => '',
+];
+if (isset($_POST['submit'])) {
+
+    $firstName = mysqli_real_escape_string($conn, $_POST['firstName']);
+    $lastName = mysqli_real_escape_string($conn, $_POST['lastName']);
+    $email = mysqli_real_escape_string($conn, $_POST['email']);
+
+    if (empty($firstName)) {
+        $errors['firstNameError'] = "يرجى ادخال الاسم الأول";
+    }
+    if (empty($lastName)) {
+        $errors['lastNameError'] = "يرجى ادخال الاسم الأخير";
+    }
+    if (empty($email)) {
+        $errors['emailError'] = "يرجى ادخال البريد الإلكتروني";
+    }else
+    if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+        $errors['emailError'] = "قم بإدخال ايميل صحيح ";
+    }
+    if (!array_filter($errors)) {
+        // insert into db
+       
+        $sql = "INSERT INTO users (firstName, lastName, email) VALUES ('$firstName', '$lastName', '$email')";
+
+        if (mysqli_query($conn, $sql)) {
+            header("Location: index.php");
+        } else {
+            echo "Error: " . $sql . "<br>" . mysqli_error($conn);
+        }
+    }
+
+}

@@ -1,0 +1,11 @@
+#divWin{
+    display: none;
+}
+#winner{
+    display: none ;
+}
+#demo {
+    font-size: 24px;
+    color: red;
+    font-weight: bold;
+}
